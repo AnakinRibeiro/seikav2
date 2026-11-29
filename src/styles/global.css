@@ -206,3 +206,40 @@
   width: min(var(--container-footer), 100% - 48px);
   margin-inline: auto;
 }
+
+/*
+ * Sun glass (Figma: Hero review card): fill and stroke are linear
+ * gradients of the yellow palette that look like sunlight hitting the element from the right
+ * direction. The gradients are SVGs in bounding-box units carrying Figma's own gradient
+ * transform, so the light falls on the same spots at any size (CSS angles cannot stretch with
+ * the box). The stroke is a masked ::before drawn inside the edge, like Figma's INSIDE stroke.
+ * `--sun-glass-blur` is Figma's background blur radius / 2. Hero only: do not reuse elsewhere.
+ */
+@utility sun-glass {
+  position: relative;
+  background: var(--sun-glass-fill);
+  backdrop-filter: blur(var(--sun-glass-blur));
+  box-shadow: var(--sun-glass-shadow, none);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: var(--sun-glass-stroke-width);
+    border-radius: inherit;
+    background: var(--sun-glass-stroke);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+@utility sun-glass-card {
+  --sun-glass-blur: 2px;
+  --sun-glass-stroke-width: 1px;
+  --sun-glass-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0' gradientTransform='matrix(-1.15376 1.32099 -1.32196 -3.44503 1.69654 1.56899)'%3E%3Cstop offset='0' stop-color='%23fdf6ec' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%23fdf6ec' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1' height='1' fill='url(%23g)' opacity='0.14'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+  --sun-glass-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0' gradientTransform='matrix(-0.12094 2.27676 -2.27676 -0.35425 1.75932 -1.09964)'%3E%3Cstop offset='0' stop-color='%23fdf6ec' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%23fdf6ec' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1' height='1' fill='url(%23g)' opacity='0.64'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+}

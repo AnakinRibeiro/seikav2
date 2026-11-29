@@ -1,7 +1,7 @@
 ---
 /**
  * Serviços (Figma: "Serviços — imagem fixa + lista (accordion)").
- * Fundo navy com a "luz do sol" amarela no canto superior esquerdo. Cabeçalho (tag, título,
+ * Fundo em degradê navy com padrão de pontos em overlay. Cabeçalho (tag, título,
  * texto) + foto fixa e lista de serviços em accordion: lado a lado no desktop, empilhados no
  * tablet/mobile. A foto não muda com o item aberto (decisão de 2026-11-25); só um item abre
  * por vez e o primeiro abre por padrão.
@@ -46,13 +46,12 @@ const services = [
 ];
 ---
 
-<!-- shortcut: #061824 (fim do degradê) não tem token no Figma; criar um primitive se for reutilizado. -->
+<!-- shortcut: #0c344d e #02090d (degradê do fundo) não têm token no Figma; criar primitives se forem reutilizados. -->
 <section
   id="servicos"
-  class="relative isolate overflow-hidden bg-linear-to-b from-bg-inverse to-[#061824] py-section-y"
+  class="relative isolate overflow-hidden bg-linear-to-b from-[#0c344d] to-[#02090d] py-section-y"
 >
   <div aria-hidden="true" class="dot-pattern absolute inset-0 -z-10"></div>
-  <div aria-hidden="true" class="sun-light absolute inset-0 -z-10"></div>
 
   <div class="container-page flex flex-col gap-section-gap">
     <header
@@ -127,29 +126,13 @@ const services = [
 
 <style>
   /*
-   * Figma 2nd fill of the section: pattern of a 16px #D9D9D9 dot at scale 0.14 (2.24px), spacing 3.2
-   * (in dot widths, so the pitch is 2.24 × 4.2 = 9.408px), aligned to the top-left, 35% in OVERLAY.
-   * It sits under the sun light, as in Figma.
+   * Figma 2nd fill of the section: pattern of a 16px #D9D9D9 dot at scale 0.17 (2.72px), spacing 3.26
+   * (in dot widths, so the pitch is 2.72 × 4.26 = 11.5872px), aligned to the top-left, 65% in OVERLAY.
    */
   .dot-pattern {
-    background-image: radial-gradient(circle at 1.12px 1.12px, #d9d9d9 1.12px, transparent 1.4px);
-    background-size: 9.408px 9.408px;
+    background-image: radial-gradient(circle at 1.36px 1.36px, #d9d9d9 1.36px, transparent 1.7px);
+    background-size: 11.5872px 11.5872px;
     mix-blend-mode: overlay;
-    opacity: 0.35;
-  }
-  /* Figma "Luz do sol": radial amarelo (#EDCD64, 57% → 0%) a 90%, esticado sobre a seção. */
-  .sun-light {
-    background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 375 1124' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.9'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(22.643 88.66 -18.138 110.68 -13.802 -323.96)'><stop stop-color='rgba(237,205,100,0.57)' offset='0'/><stop stop-color='rgba(237,205,100,0.53)' offset='0.27'/><stop stop-color='rgba(237,205,100,0.3)' offset='0.49'/><stop stop-color='rgba(237,205,100,0.09)' offset='0.74'/><stop stop-color='rgba(237,205,100,0)' offset='1'/></radialGradient></defs></svg>")
-      0 0 / 100% 100% no-repeat;
-  }
-  @media (min-width: 48rem) {
-    .sun-light {
-      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 768 1303' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.9'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(46.373 102.78 -37.147 128.31 -28.267 -375.55)'><stop stop-color='rgba(237,205,100,0.57)' offset='0'/><stop stop-color='rgba(237,205,100,0.53)' offset='0.27'/><stop stop-color='rgba(237,205,100,0.3)' offset='0.49'/><stop stop-color='rgba(237,205,100,0.09)' offset='0.74'/><stop stop-color='rgba(237,205,100,0)' offset='1'/></radialGradient></defs></svg>");
-    }
-  }
-  @media (min-width: 64rem) {
-    .sun-light {
-      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 2043' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.9'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(86.95 161.15 -69.65 201.18 -53 -588.84)'><stop stop-color='rgba(237,205,100,0.57)' offset='0'/><stop stop-color='rgba(237,205,100,0.53)' offset='0.27'/><stop stop-color='rgba(237,205,100,0.3)' offset='0.49'/><stop stop-color='rgba(237,205,100,0.09)' offset='0.74'/><stop stop-color='rgba(237,205,100,0)' offset='1'/></radialGradient></defs></svg>");
-    }
+    opacity: 0.65;
   }
 </style>

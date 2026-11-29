@@ -16,6 +16,9 @@ import Icon from '../components/Icon/Icon.astro';
 import Rating from '../components/Rating/Rating.astro';
 import SiteNav from '../components/SiteNav/SiteNav.astro';
 import { whatsapp } from '../config/site';
+
+// Responsável técnico badge is hidden for now (Figma: hidden in all three Hero frames). Flip to show it again.
+const showBadge = false;
 ---
 
 <section
@@ -43,14 +46,16 @@ import { whatsapp } from '../config/site';
 
   <div class="container-page flex flex-col gap-8 tablet:gap-10 desktop:flex-row desktop:items-end desktop:justify-between">
     <div class="flex flex-col gap-8 desktop:w-164">
-      <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-4">
         <div class="flex flex-col items-start gap-4">
-          <div data-hero>
-            <Badge
-              text="Responsável técnico: Eng. Adriano J. Gorges · CREA-PR 206130/D"
-              icon="shield"
-            />
-          </div>
+          {showBadge && (
+            <div data-hero>
+              <Badge
+                text="Responsável técnico: Eng. Adriano J. Gorges · CREA-PR 206130/D"
+                icon="shield"
+              />
+            </div>
+          )}
           <h1
             data-hero-title
             class="text-h4 text-text-inverse-emphasis tablet:text-h3 desktop:text-h1"
@@ -97,7 +102,7 @@ import { whatsapp } from '../config/site';
 
     <figure
       data-hero-card
-      class="flex flex-col gap-4 rounded-container bg-bg-inverse/40 p-6 inset-ring inset-ring-border-inverse/20 backdrop-blur-[7px] desktop:w-92"
+      class="sun-glass sun-glass-card flex flex-col gap-4 rounded-container p-6 desktop:w-92"
     >
       <div data-hero-item>
         <Rating size="P" />

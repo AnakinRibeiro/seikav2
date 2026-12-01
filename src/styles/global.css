@@ -69,7 +69,7 @@
   --color-text-primary: var(--primitive-navy-900);
   --color-text-secondary: var(--primitive-navy-700);
   --color-text-inverse: var(--primitive-white);
-  --color-text-inverse-emphasis: var(--primitive-yellow-100);
+  --color-text-inverse-emphasis: var(--primitive-yellow-50);
   --color-text-inverse-muted: var(--primitive-navy-100);
   --color-text-accent: var(--primitive-yellow-600);
   --color-text-on-accent-subtle: var(--primitive-yellow-800);

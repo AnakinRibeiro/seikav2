@@ -23,7 +23,7 @@ const showBadge = false;
 
 <section
   id="inicio"
-  class="relative isolate flex flex-col items-center gap-20 pt-6 pb-10 tablet:min-h-256 tablet:justify-between tablet:pb-12 desktop:min-h-215 desktop:gap-0 desktop:pb-16"
+  class="relative isolate flex flex-col items-center gap-40 pt-6 pb-10 tablet:min-h-256 tablet:justify-between tablet:gap-20 tablet:pb-12 desktop:min-h-215 desktop:gap-0 desktop:pb-16"
 >
   <div aria-hidden="true" data-hero-bg class="absolute inset-0 -z-10">
     <Picture
@@ -56,7 +56,7 @@ const showBadge = false;
               />
             </div>
           )}
-          <h1 data-hero-title class="text-h3 text-text-inverse-emphasis desktop:text-h1">
+          <h1 data-hero-title class="text-h3 text-(--primitive-yellow-100) desktop:text-h1">
             {/* Lines are explicit spans (masks for the intro): "…elétrica / e energia solar" from tablet up, "…elétrica e / energia solar" on mobile. */}
             <span class="-mb-[0.1em] block overflow-clip pb-[0.1em]">
               <span data-hero-line class="block">

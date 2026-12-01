@@ -107,16 +107,19 @@
   --text-h4--line-height: 1.15;
   --text-h4--font-weight: 600;
   --text-h5: 2rem;
-  --text-h5--line-height: 1.25;
+  --text-h5--line-height: 1.4;
   --text-h5--font-weight: 600;
+  --text-h5-regular: 2rem;
+  --text-h5-regular--line-height: 1.4;
+  --text-h5-regular--font-weight: 400;
   --text-h5-medium: 2rem;
-  --text-h5-medium--line-height: 1.25;
+  --text-h5-medium--line-height: 1.4;
   --text-h5-medium--font-weight: 500;
   --text-h6: 1.5rem;
-  --text-h6--line-height: 1.25;
+  --text-h6--line-height: 1.4;
   --text-h6--font-weight: 600;
   --text-h6-medium: 1.5rem;
-  --text-h6-medium--line-height: 1.25;
+  --text-h6-medium--line-height: 1.4;
   --text-h6-medium--font-weight: 500;
 
   --text-body-large: 1.125rem;

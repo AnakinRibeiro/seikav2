@@ -86,7 +86,7 @@ Todos estão na página **Componentes**, com tabela de propriedades. Resumo:
 | `Botão ícone` | Variante: Primário · Secundário · Secundário inverso; Estado: Padrão · Hover; Ícone | Igual (Secundário inverso + `icon/menu` = menu) |
 | `Controles de carrossel` | Anterior (Secundário) + Próximo (Primário) | Abaixo do título |
 | `Botão social` | Estado: Padrão · Hover; Ícone | Igual |
-| `Badge` | Tamanho: Desktop · Mobile; Texto; Ícone | `Tamanho=Mobile` (12px, quebra até 312px) |
+| `Badge` | Tamanho: Desktop; Texto; Ícone | Igual (rótulo curto, sem quebra) |
 | `Tag de seção` | Texto; Ícone | Igual |
 | `Item de lista` | Texto; Ícone | Igual |
 | `Avaliação` | Tamanho: P (16) · M (20) | Igual |

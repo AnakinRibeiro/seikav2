@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import WhatsAppFloat from '../components/WhatsAppFloat/WhatsAppFloat.astro';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <slot />
+    <WhatsAppFloat />
     <script>
       import '../scripts/smooth-scroll';
     </script>
